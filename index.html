@@ -1,68 +1,119 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Belcovson Software &amp; Automation — Independent Software &amp; Automation Services</title>
-  <meta name="description" content="Belcovson Software &amp; Automation (Anna Belcovson): custom Python &amp; CLI automation tools, API integrations &amp; webhook pipelines, and software bug fixes, testing &amp; maintenance.">
+  <title>Belcovson Software &amp; Automation — Engineering Studio &amp; Automation Services</title>
+  <meta name="description" content="Belcovson Software &amp; Automation (Anna Belcovson): custom Python &amp; CLI automation tools, API integrations &amp; webhook pipelines, and software bug fixes, testing &amp; code maintenance.">
   <style>
     :root {
-      --bg: #f6f8fb;
-      --surface: #ffffff;
-      --surface-alt: #f0f4f9;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #e2e8f0;
-      --accent: #1d4ed8;
-      --accent-dark: #1e3a8a;
-      --accent-soft: #eff6ff;
-      --ok: #0f766e;
-      --ok-soft: #f0fdfa;
-      --shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 8px 24px rgba(15, 23, 42, 0.04);
+      --bg: #090d16;
+      --bg-elev: #0e1422;
+      --surface: #111827;
+      --surface-2: #161f33;
+      --surface-hover: #1b263d;
+      --term-bg: #070b12;
+      --term-bar: #0f1625;
+      --text: #f1f5f9;
+      --text-soft: #cbd5e1;
+      --muted: #94a3b8;
+      --border: #1e293b;
+      --border-strong: #334155;
+      --grid-line: rgba(148, 163, 184, 0.06);
+      --accent: #10b981;
+      --accent-2: #14b8a6;
+      --accent-hover: #059669;
+      --accent-soft: rgba(16, 185, 129, 0.12);
+      --accent-border: rgba(16, 185, 129, 0.36);
+      --header-bg: rgba(9, 13, 22, 0.86);
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.38);
+      --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.24);
+      --warn: #f59e0b;
+      --code-kw: #34d399;
+      --code-str: #5eead4;
+      --code-dim: #64748b;
+      --code-add: #4ade80;
+      --code-del: #fb7185;
       --radius: 14px;
+      --radius-sm: 10px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
     }
 
-    * {
-      box-sizing: border-box;
+    html[data-theme="light"] {
+      --bg: #f4f7fb;
+      --bg-elev: #eef3f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --surface-hover: #f1f5f9;
+      --term-bg: #0f172a;
+      --term-bar: #1e293b;
+      --text: #0f172a;
+      --text-soft: #1e293b;
+      --muted: #475569;
+      --border: #dbe3ee;
+      --border-strong: #cbd5e1;
+      --grid-line: rgba(15, 23, 42, 0.045);
+      --accent: #059669;
+      --accent-2: #0d9488;
+      --accent-hover: #047857;
+      --accent-soft: rgba(5, 150, 105, 0.1);
+      --accent-border: rgba(5, 150, 105, 0.32);
+      --header-bg: rgba(244, 247, 251, 0.88);
+      --shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+      --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.05);
+      --code-kw: #34d399;
+      --code-str: #5eead4;
+      --code-dim: #94a3b8;
+      --code-add: #4ade80;
+      --code-del: #fb7185;
     }
+
+    * { box-sizing: border-box; }
 
     html {
       scroll-behavior: smooth;
+      scroll-padding-top: 78px;
     }
 
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      background: var(--bg);
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 70% 40% at 50% -10%, rgba(16, 185, 129, 0.14), transparent 70%),
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 100% 100%, 36px 36px, 36px 36px;
       color: var(--text);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     a {
-      color: var(--accent);
+      color: var(--accent-2);
       text-decoration: none;
     }
+    a:hover { text-decoration: underline; }
 
-    a:hover {
-      color: var(--accent-dark);
-      text-decoration: underline;
-    }
+    code, pre, .mono { font-family: var(--font-mono); }
 
     .container {
       width: 100%;
-      max-width: 1040px;
+      max-width: 1120px;
       margin: 0 auto;
       padding: 0 20px;
     }
 
-    /* Navigation */
+    /* Header & Sticky Navigation */
     header {
       position: sticky;
       top: 0;
-      z-index: 10;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(8px);
+      z-index: 50;
+      background: var(--header-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
 
@@ -70,266 +121,600 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      min-height: 64px;
-      flex-wrap: wrap;
-      padding: 8px 0;
+      gap: 14px;
+      min-height: 66px;
     }
 
     .brand {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
+      color: var(--text);
       font-weight: 700;
-      color: var(--text);
-      font-size: 1.02rem;
-      letter-spacing: -0.01em;
+      font-size: 0.96rem;
+      letter-spacing: -0.015em;
+      white-space: nowrap;
     }
-
-    .brand:hover {
-      text-decoration: none;
-      color: var(--text);
-    }
+    .brand:hover { text-decoration: none; color: var(--text); }
 
     .brand-mark {
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
-      color: #ffffff;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #052e1f;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.9rem;
+      font-family: var(--font-mono);
       font-weight: 800;
+      font-size: 0.98rem;
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14) inset;
       flex-shrink: 0;
     }
 
-    nav {
+    .brand-sub {
+      display: block;
+      font-size: 0.69rem;
+      font-weight: 500;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      letter-spacing: 0.01em;
+    }
+
+    .nav-links {
       display: flex;
       align-items: center;
-      gap: 18px;
-      flex-wrap: wrap;
+      gap: 20px;
     }
-
-    nav a {
+    .nav-links a {
       color: var(--muted);
-      font-size: 0.92rem;
+      font-size: 0.89rem;
       font-weight: 500;
+      transition: color 0.15s ease;
+    }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
 
-    nav a:hover {
-      color: var(--text);
-      text-decoration: none;
-    }
-
-    /* Hero */
-    .hero {
-      padding: 64px 0 44px;
-    }
-
-    .eyebrow {
+    .icon-btn {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--accent-dark);
-      background: var(--accent-soft);
-      border: 1px solid #bfdbfe;
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin-bottom: 18px;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-soft);
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .icon-btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+      color: var(--text);
     }
 
-    h1 {
-      margin: 0 0 10px;
-      font-size: clamp(1.95rem, 4vw, 2.75rem);
-      line-height: 1.15;
-      letter-spacing: -0.025em;
-    }
+    .hamburger-btn { display: none; }
 
-    .subtitle {
-      margin: 0 0 18px;
-      font-size: 1.08rem;
+    .mobile-drawer {
+      display: none;
+      border-top: 1px solid var(--border);
+      background: var(--bg-elev);
+      padding: 14px 20px 18px;
+    }
+    .mobile-drawer.open { display: block; }
+    .mobile-drawer a {
+      display: block;
+      padding: 10px 4px;
+      color: var(--text-soft);
       font-weight: 500;
-      color: var(--accent-dark);
+      border-bottom: 1px solid var(--border);
     }
+    .mobile-drawer a:last-child { border-bottom: none; }
 
-    .hero-copy {
-      margin: 0 0 28px;
-      max-width: 68ch;
-      color: var(--muted);
-      font-size: 1.02rem;
-    }
-
-    .hero-actions {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
+    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 11px 20px;
+      gap: 8px;
+      padding: 10px 18px;
       border-radius: 10px;
-      font-size: 0.94rem;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
       font-weight: 600;
-      transition: background 0.15s ease, border-color 0.15s ease;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
     }
+    .btn:active { transform: translateY(1px); }
+    .btn:hover { text-decoration: none; }
 
     .btn-primary {
-      background: var(--accent);
-      color: #ffffff;
-      border: 1px solid var(--accent);
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #042419;
+      box-shadow: 0 4px 16px rgba(16, 185, 129, 0.24);
     }
-
     .btn-primary:hover {
-      background: var(--accent-dark);
-      border-color: var(--accent-dark);
-      color: #ffffff;
-      text-decoration: none;
+      filter: brightness(1.06);
+      color: #042419;
     }
 
     .btn-secondary {
       background: var(--surface);
       color: var(--text);
-      border: 1px solid var(--border);
+      border-color: var(--border-strong);
     }
-
     .btn-secondary:hover {
-      background: var(--surface-alt);
+      background: var(--surface-hover);
       color: var(--text);
-      text-decoration: none;
     }
 
-    .trust-strip {
+    .btn-ghost {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent-border);
+    }
+    .btn-ghost:hover {
+      background: rgba(16, 185, 129, 0.18);
+    }
+
+    .btn-sm {
+      padding: 7px 13px;
+      font-size: 0.82rem;
+      border-radius: 8px;
+    }
+
+    /* Hero */
+    .hero { padding: 62px 0 42px; }
+
+    .hero-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 12px;
-      margin-top: 34px;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 28px;
+      align-items: start;
     }
 
-    .trust-item {
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 0.77rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65); }
+      70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(2rem, 4.4vw, 3.05rem);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+    }
+
+    .hero-subtitle {
+      margin: 0 0 18px;
+      color: var(--accent-2);
+      font-weight: 600;
+      font-size: 1.04rem;
+    }
+
+    .hero-copy {
+      margin: 0 0 26px;
+      color: var(--muted);
+      font-size: 1.02rem;
+      max-width: 60ch;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .email-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text-soft);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .email-pill:hover {
+      border-color: var(--accent-border);
+      background: var(--surface-hover);
+      color: var(--text);
+    }
+
+    .standards-card {
       background: var(--surface);
       border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .standards-title {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin: 0 0 14px;
+      font-weight: 700;
+    }
+
+    .standards-list {
+      display: grid;
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .standards-list li {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 11px 12px;
       border-radius: 10px;
-      padding: 12px 14px;
-      font-size: 0.88rem;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .std-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .standards-list strong {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+    .standards-list span {
+      font-size: 0.82rem;
       color: var(--muted);
     }
 
-    .trust-item strong {
-      display: block;
-      color: var(--text);
-      font-size: 0.92rem;
-      margin-bottom: 2px;
-    }
-
-    /* Sections */
-    section {
-      padding: 36px 0;
-    }
+    /* Section Headers */
+    section { padding: 48px 0; }
 
     .section-head {
-      margin-bottom: 22px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--accent);
+      margin-bottom: 6px;
     }
 
     h2 {
       margin: 0 0 6px;
-      font-size: 1.55rem;
-      letter-spacing: -0.02em;
+      font-size: clamp(1.5rem, 2.8vw, 1.9rem);
+      letter-spacing: -0.025em;
     }
 
     .section-desc {
       margin: 0;
       color: var(--muted);
-      max-width: 66ch;
-      font-size: 0.97rem;
+      font-size: 0.95rem;
+      max-width: 64ch;
     }
 
-    /* Service Cards */
-    .grid-3 {
+    /* Filter Pills */
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--muted);
+      font-family: var(--font-sans);
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .filter-pill:hover {
+      color: var(--text);
+      border-color: var(--accent-border);
+    }
+    .filter-pill.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Services Grid */
+    .services-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 18px;
+      margin-bottom: 26px;
     }
 
-    .card {
+    .service-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 24px;
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
+      transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+    .service-card:hover {
+      border-color: var(--accent-border);
+      transform: translateY(-2px);
+    }
+    .service-card.is-hidden { display: none; }
+    .service-card.is-selected {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent), var(--shadow);
     }
 
-    .card-num {
-      font-size: 0.78rem;
+    .svc-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .svc-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
       color: var(--accent);
-      margin-bottom: 8px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 3px 9px;
+      border-radius: 999px;
     }
 
-    .card h3 {
+    .svc-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--accent-2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .service-card h3 {
       margin: 0 0 10px;
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       line-height: 1.3;
     }
 
-    .card p {
+    .service-card p {
       margin: 0 0 14px;
       color: var(--muted);
-      font-size: 0.94rem;
+      font-size: 0.91rem;
     }
 
-    .card ul {
+    .service-card ul {
       margin: 0 0 18px;
       padding-left: 18px;
-      color: var(--muted);
-      font-size: 0.9rem;
+      color: var(--text-soft);
+      font-size: 0.87rem;
     }
-
-    .card li {
-      margin-bottom: 6px;
-    }
+    .service-card li { margin-bottom: 6px; }
 
     .price-box {
       margin-top: auto;
-      padding-top: 14px;
+      padding: 13px 0 14px;
       border-top: 1px solid var(--border);
     }
-
     .price-label {
-      font-size: 0.76rem;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
       color: var(--muted);
-      font-weight: 600;
     }
-
-    .price-value {
-      font-size: 1.18rem;
+    .price-val {
+      font-family: var(--font-mono);
+      font-size: 1.2rem;
       font-weight: 700;
       color: var(--text);
       margin-top: 2px;
     }
-
     .price-note {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--muted);
     }
 
-    /* Two-column panels */
-    .grid-2 {
+    .card-actions {
+      display: flex;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+    .card-actions .btn { flex: 1; }
+
+    /* Terminal Deliverable Sandbox */
+    .terminal-shell {
+      background: var(--term-bg);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      color: #e2e8f0;
+    }
+
+    .term-header {
+      background: var(--term-bar);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+      padding: 11px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .term-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .term-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+    .dot-r { background: #ef4444; }
+    .dot-y { background: #f59e0b; }
+    .dot-g { background: #10b981; }
+
+    .term-title {
+      font-family: var(--font-mono);
+      font-size: 0.79rem;
+      color: #cbd5e1;
+      margin-left: 8px;
+    }
+
+    .sandbox-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 10px 16px;
+      background: rgba(15, 22, 37, 0.75);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    }
+
+    .tab-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .term-tab {
+      background: transparent;
+      color: #94a3b8;
+      border: 1px solid transparent;
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .term-tab:hover { color: #f8fafc; background: rgba(148, 163, 184, 0.1); }
+    .term-tab.active {
+      color: #10b981;
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(16, 185, 129, 0.4);
+    }
+
+    .term-status {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+    .term-status.running {
+      background: rgba(245, 158, 11, 0.15);
+      color: #fbbf24;
+      border-color: rgba(245, 158, 11, 0.4);
+    }
+
+    .term-body {
+      margin: 0;
+      padding: 18px 20px;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      line-height: 1.62;
+      color: #e2e8f0;
+      overflow-x: auto;
+      min-height: 230px;
+      white-space: pre;
+    }
+
+    .term-footer {
+      background: var(--term-bar);
+      border-top: 1px solid rgba(148, 163, 184, 0.14);
+      padding: 9px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: #94a3b8;
+    }
+
+    /* Estimator */
+    .estimator-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 18px;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 20px;
+      align-items: start;
     }
 
     .panel {
@@ -337,80 +722,358 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 24px;
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-sm);
     }
 
-    .panel h3 {
-      margin: 0 0 12px;
-      font-size: 1.08rem;
-    }
-
-    .panel p {
-      margin: 0 0 12px;
-      color: var(--muted);
-      font-size: 0.94rem;
-    }
-
-    .panel p:last-child,
-    .panel ul:last-child {
-      margin-bottom: 0;
-    }
-
-    .panel ul {
-      margin: 0;
-      padding-left: 18px;
-      color: var(--muted);
-      font-size: 0.93rem;
-    }
-
-    .panel li {
+    .form-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-soft);
       margin-bottom: 8px;
     }
 
-    .policy-list {
-      list-style: none;
-      padding-left: 0 !important;
+    .field-block { margin-bottom: 20px; }
+    .field-block:last-child { margin-bottom: 0; }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 4px;
     }
 
-    .policy-list li {
-      background: var(--surface-alt);
-      border-left: 3px solid var(--accent);
-      border-radius: 6px;
-      padding: 12px 14px;
-      margin-bottom: 10px;
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+      outline: 1px solid var(--accent-border);
+    }
+
+    .tier-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .tier-btn {
+      text-align: left;
+      padding: 12px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text-soft);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tier-btn:hover { border-color: var(--accent-border); }
+    .tier-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
       color: var(--text);
     }
-
-    .policy-list li strong {
+    .tier-btn strong {
       display: block;
-      margin-bottom: 2px;
+      font-size: 0.86rem;
+      margin-bottom: 3px;
     }
-
-    .callout-ok {
-      background: var(--ok-soft);
-      border: 1px solid #99f6e4;
-      border-radius: 10px;
-      padding: 14px 16px;
-      font-size: 0.9rem;
-      color: #134e4a;
-      margin-top: 14px;
-    }
-
-    .contact-email {
-      display: inline-block;
-      font-weight: 700;
-      color: var(--accent-dark);
-      background: var(--accent-soft);
-      border: 1px solid #bfdbfe;
-      border-radius: 8px;
-      padding: 6px 12px;
-      margin: 6px 0 10px;
-      word-break: break-all;
-    }
-
-    .small-note {
-      font-size: 0.85rem;
+    .tier-btn span {
+      font-size: 0.76rem;
       color: var(--muted);
+    }
+
+    .input, .select, .textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elev);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .input:focus, .select:focus, .textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .textarea { resize: vertical; min-height: 112px; }
+
+    .range-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.86rem;
+    }
+    .range-value {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .check-list {
+      display: grid;
+      gap: 9px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      cursor: pointer;
+      transition: border-color 0.14s ease;
+    }
+    .check-item:hover { border-color: var(--accent-border); }
+    .check-item input {
+      margin-top: 3px;
+      accent-color: var(--accent);
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+    .check-item strong { display: block; font-size: 0.87rem; color: var(--text); }
+    .check-item span { font-size: 0.78rem; color: var(--muted); }
+
+    .summary-card {
+      position: sticky;
+      top: 84px;
+      background: var(--surface);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .summary-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .est-price {
+      font-family: var(--font-mono);
+      font-size: clamp(1.6rem, 3vw, 2.05rem);
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.15;
+      margin: 0 0 6px;
+    }
+
+    .est-meta {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .est-meta strong { color: var(--accent-2); }
+
+    .scope-list {
+      margin: 0 0 18px;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 7px;
+      font-size: 0.85rem;
+      color: var(--text-soft);
+    }
+    .scope-list li {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+    .scope-list li::before {
+      content: "✓";
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .summary-note {
+      margin: 12px 0 0;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* Policies & FAQ */
+    .policy-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .policy-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      transition: opacity 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+    }
+    .policy-card.is-highlighted {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent), var(--shadow);
+      transform: translateY(-2px);
+    }
+    .policy-card.is-dimmed { opacity: 0.42; }
+
+    .policy-card h3 {
+      margin: 0 0 10px;
+      font-size: 1.06rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .policy-card ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--text-soft);
+      font-size: 0.88rem;
+    }
+    .policy-card li { margin-bottom: 8px; }
+    .policy-card p {
+      margin: 0 0 10px;
+      color: var(--text-soft);
+      font-size: 0.88rem;
+    }
+    .policy-card p:last-child, .policy-card ul:last-child { margin-bottom: 0; }
+
+    .faq-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .faq-trigger {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      padding: 16px 18px;
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 0.94rem;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+    }
+    .faq-trigger:hover { background: var(--surface-hover); }
+
+    .faq-chevron {
+      width: 18px;
+      height: 18px;
+      color: var(--accent);
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+    .faq-trigger[aria-expanded="true"] .faq-chevron { transform: rotate(180deg); }
+
+    .faq-panel {
+      display: none;
+      padding: 0 18px 16px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border);
+      padding-top: 13px;
+    }
+    .faq-panel.open { display: block; }
+
+    /* Contact & Brief Builder */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .action-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+
+    .support-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .support-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 10px 0 8px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+    }
+
+    .support-email {
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--accent-2);
+      word-break: break-all;
     }
 
     /* Footer */
@@ -418,32 +1081,81 @@
       margin-top: 32px;
       padding: 28px 0 40px;
       border-top: 1px solid var(--border);
-      background: var(--surface);
+      background: var(--bg-elev);
     }
 
     .footer-inner {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
       flex-wrap: wrap;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       color: var(--muted);
     }
 
-    @media (max-width: 640px) {
-      .hero {
-        padding: 40px 0 28px;
-      }
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 100;
+      max-width: min(380px, calc(100vw - 40px));
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid rgba(16, 185, 129, 0.55);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      font-size: 0.87rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      opacity: 0;
+      transform: translateY(14px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .toast-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #10b981;
+      flex-shrink: 0;
+    }
 
-      section {
-        padding: 26px 0;
-      }
+    .hidden { display: none !important; }
 
-      .card,
-      .panel {
-        padding: 20px;
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .estimator-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
       }
+      .services-grid,
+      .policy-grid {
+        grid-template-columns: 1fr;
+      }
+      .summary-card { position: static; }
+      .nav-links { display: none; }
+      .hamburger-btn { display: inline-flex; }
+    }
+
+    @media (max-width: 600px) {
+      .hero { padding: 40px 0 28px; }
+      section { padding: 34px 0; }
+      .tier-grid,
+      .form-row-2 {
+        grid-template-columns: 1fr;
+      }
+      .nav-cta-desktop { display: none; }
+      .panel, .service-card, .summary-card { padding: 18px; }
     }
   </style>
 </head>
@@ -452,240 +1164,607 @@
     <div class="container nav-bar">
       <a class="brand" href="#top">
         <span class="brand-mark" aria-hidden="true">B</span>
-        <span>Belcovson Software &amp; Automation</span>
+        <span>
+          Belcovson Software &amp; Automation
+          <span class="brand-sub">Anna Belcovson · Independent Studio</span>
+        </span>
       </a>
-      <nav aria-label="Primary Navigation">
+
+      <nav class="nav-links" aria-label="Primary Navigation">
         <a href="#services">Services</a>
-        <a href="#fulfillment">Fulfillment</a>
-        <a href="#policies">Refund &amp; Dispute Policy</a>
-        <a href="#contact">Contact</a>
+        <a href="#estimator">Scope Estimator</a>
+        <a href="#policies">Fulfillment &amp; Refunds</a>
+        <a href="#contact">Project Brief &amp; Contact</a>
       </nav>
+
+      <div class="nav-actions">
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Toggle color theme" aria-pressed="true" title="Switch theme">
+          <svg id="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="theme-icon-moon" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <a href="#contact" class="btn btn-primary btn-sm nav-cta-desktop">Start a Brief</a>
+        <button type="button" id="mobile-menu-btn" class="icon-btn hamburger-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-drawer" class="mobile-drawer" aria-label="Mobile Navigation">
+      <a href="#services">Services &amp; Deliverable Sandbox</a>
+      <a href="#estimator">Scope Estimator</a>
+      <a href="#policies">Fulfillment &amp; Refunds</a>
+      <a href="#contact">Project Brief &amp; Contact</a>
     </div>
   </header>
 
   <main id="top">
+    <!-- Hero -->
     <section class="hero">
-      <div class="container">
-        <span class="eyebrow">Independent Software &amp; Automation Services</span>
-        <h1>Belcovson Software &amp; Automation</h1>
-        <p class="subtitle">Anna Belcovson — Independent Software &amp; Automation Services</p>
-        <p class="hero-copy">
-          Practical, well-tested software engineering and automation built for small businesses,
-          operators, and engineering teams. Every engagement uses clear written scope and
-          acceptance criteria, transparent USD pricing, and digital delivery backed by automated
-          checks and documentation.
-        </p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#services">View Services &amp; Pricing</a>
-          <a class="btn btn-secondary" href="#contact">Contact Support</a>
+      <div class="container hero-grid">
+        <div>
+          <div class="status-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            Available for fixed-scope &amp; maintenance projects
+          </div>
+          <h1>Belcovson Software &amp; Automation</h1>
+          <p class="hero-subtitle">Anna Belcovson — Independent Software &amp; Automation Services</p>
+          <p class="hero-copy">
+            Precision Python automation, resilient API &amp; webhook pipelines, and test-verified
+            bug fixes for operators and engineering teams. Every engagement starts with clear
+            written scope and USD pricing, and ships digitally with clean documentation and
+            reproducible checks.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#estimator" class="btn btn-primary">Estimate Project Scope</a>
+            <a href="#services" class="btn btn-secondary">Explore Services</a>
+          </div>
+
+          <button type="button" id="hero-copy-email" class="email-pill" aria-label="Copy support email address">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span>belcovsontechnologies@gmail.com</span>
+            <span class="mono" style="color: var(--accent); font-size: 0.72rem;">COPY</span>
+          </button>
         </div>
 
-        <div class="trust-strip" aria-label="Service Highlights">
-          <div class="trust-item">
-            <strong>Written Scope Upfront</strong>
-            Acceptance criteria and price confirmed before billing or kickoff.
-          </div>
-          <div class="trust-item">
-            <strong>Verified Digital Delivery</strong>
-            Clean code archive or pull request with tests and setup notes.
-          </div>
-          <div class="trust-item">
-            <strong>Transparent USD Billing</strong>
-            One-time fixed-scope or hourly invoicing; no hidden fees.
-          </div>
-          <div class="trust-item">
-            <strong>Direct Support</strong>
-            Email responses within 2 business days (Mon–Fri, US Eastern).
-          </div>
-        </div>
+        <aside class="standards-card" aria-label="Engagement Standards">
+          <div class="standards-title">Engagement Standards</div>
+          <ul class="standards-list">
+            <li>
+              <span class="std-icon" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6M9 15h6M9 11h6"></path></svg>
+              </span>
+              <div>
+                <strong>Written Scope Upfront</strong>
+                <span>Fixed price, timeline, and acceptance criteria confirmed before billing.</span>
+              </div>
+            </li>
+            <li>
+              <span class="std-icon" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              </span>
+              <div>
+                <strong>Verified Digital Delivery</strong>
+                <span>Clean <code>.zip</code> archive or Git PR delivered with tests and SHA-256 manifest.</span>
+              </div>
+            </li>
+            <li>
+              <span class="std-icon" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
+              </span>
+              <div>
+                <strong>Transparent Stripe Billing</strong>
+                <span>USD invoicing via Stripe Checkout / Payment Links or approved escrow.</span>
+              </div>
+            </li>
+            <li>
+              <span class="std-icon" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H5.17L4 17.17V4z"></path></svg>
+              </span>
+              <div>
+                <strong>Direct Engineer Support</strong>
+                <span>Email responses within 2 business days (Mon–Fri, US Eastern Time).</span>
+              </div>
+            </li>
+          </ul>
+        </aside>
       </div>
     </section>
 
+    <!-- Services + Interactive Deliverable Sandbox -->
     <section id="services">
       <div class="container">
         <div class="section-head">
-          <h2>Services Offered</h2>
-          <p class="section-desc">
-            All services are custom digital software deliverables scoped individually before work
-            begins. Sample pricing ranges below reflect typical fixed-scope engagements in USD.
-          </p>
+          <div>
+            <div class="section-kicker">01 · Capabilities</div>
+            <h2>Services Offered</h2>
+            <p class="section-desc">
+              Filter by engineering track, inspect a live deliverable sample in the terminal
+              sandbox, or send a track straight into the scope estimator.
+            </p>
+          </div>
+
+          <div class="pill-group" role="group" aria-label="Filter services">
+            <button type="button" class="filter-pill active" data-service-filter="all">All Services</button>
+            <button type="button" class="filter-pill" data-service-filter="python">Python &amp; CLI</button>
+            <button type="button" class="filter-pill" data-service-filter="api">APIs &amp; Webhooks</button>
+            <button type="button" class="filter-pill" data-service-filter="bugfix">Bug Fixes &amp; Tests</button>
+          </div>
         </div>
 
-        <div class="grid-3">
-          <article class="card">
-            <div class="card-num">Service 01</div>
+        <div class="services-grid" id="services-grid">
+          <article class="service-card is-selected" data-service-card="python">
+            <div class="svc-top">
+              <span class="svc-tag">SERVICE 01</span>
+              <span class="svc-icon" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
+              </span>
+            </div>
             <h3>Custom Python &amp; CLI Automation Tools</h3>
             <p>
-              Turn repetitive spreadsheet, document, and file workflows into reliable, one-command
-              Python scripts and standalone command-line utilities.
+              Replace repetitive spreadsheet, document, and file-handling chores with clean,
+              one-command Python scripts and standalone CLI utilities.
             </p>
             <ul>
               <li>Data cleaning, validation, and deduplication</li>
-              <li>CSV, Excel, and PDF parsing and report generation</li>
-              <li>Scheduled batch processing and workflow scripting</li>
-              <li>Delivered with README, dependency list, and tests</li>
+              <li>CSV, Excel, and PDF parsing &amp; reporting</li>
+              <li>Scheduled batch jobs and workflow scripting</li>
+              <li>Packaged with README, requirements, and tests</li>
             </ul>
             <div class="price-box">
-              <div class="price-label">Sample Pricing Range</div>
-              <div class="price-value">$250 – $1,500+</div>
-              <div class="price-note">Fixed scope, quoted before start</div>
+              <div class="price-label">Sample Fixed-Scope Pricing</div>
+              <div class="price-val">$250 – $1,500+</div>
+              <div class="price-note">Quoted upfront in USD before work begins</div>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="btn btn-secondary btn-sm" data-inspect-demo="python">Inspect Demo</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-scope-quote="python">Scope Quote →</button>
             </div>
           </article>
 
-          <article class="card">
-            <div class="card-num">Service 02</div>
+          <article class="service-card" data-service-card="api">
+            <div class="svc-top">
+              <span class="svc-tag">SERVICE 02</span>
+              <span class="svc-icon" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+              </span>
+            </div>
             <h3>API Integrations &amp; Webhook Pipelines</h3>
             <p>
-              Connect your existing software tools safely with lightweight REST API connectors,
-              event-driven webhook relays, and automated data synchronization.
+              Connect payment, CRM, spreadsheet, and notification tools through signature-verified
+              webhook relays and resilient REST API sync pipelines.
             </p>
             <ul>
-              <li>REST API integrations and scheduled sync jobs</li>
-              <li>Signature-verified webhook receivers and relays</li>
-              <li>Payment, CRM, spreadsheet, and notification pipelines</li>
-              <li>Error handling, retries, and clean setup instructions</li>
+              <li>REST API connectors and scheduled sync scripts</li>
+              <li>HMAC / signature-verified webhook receivers</li>
+              <li>Exponential backoff retries and idempotency</li>
+              <li>Zero-PII audit logs and deployment instructions</li>
             </ul>
             <div class="price-box">
-              <div class="price-label">Sample Pricing Range</div>
-              <div class="price-value">$350 – $2,000+</div>
-              <div class="price-note">Fixed scope, quoted before start</div>
+              <div class="price-label">Sample Fixed-Scope Pricing</div>
+              <div class="price-val">$350 – $2,000+</div>
+              <div class="price-note">Quoted upfront in USD before work begins</div>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="btn btn-secondary btn-sm" data-inspect-demo="api">Inspect Demo</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-scope-quote="api">Scope Quote →</button>
             </div>
           </article>
 
-          <article class="card">
-            <div class="card-num">Service 03</div>
+          <article class="service-card" data-service-card="bugfix">
+            <div class="svc-top">
+              <span class="svc-tag">SERVICE 03</span>
+              <span class="svc-icon" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
+              </span>
+            </div>
             <h3>Software Bug Fixes, Testing &amp; Code Maintenance</h3>
             <p>
-              Diagnose issues quickly, stabilize critical scripts or services, and keep existing
-              codebases maintainable with focused, review-ready changes.
+              Isolate root causes quickly, add regression test coverage, and ship review-ready
+              patches or pull requests against your existing repository.
             </p>
             <ul>
-              <li>Root-cause debugging and targeted bug fixes</li>
-              <li>Unit and regression test suite creation</li>
-              <li>Dependency upgrades and code cleanup</li>
-              <li>Delivered as a patch or pull request with test logs</li>
+              <li>Root-cause debugging and minimal, clean diffs</li>
+              <li>Unit and regression test suites (<code>pytest</code>)</li>
+              <li>Dependency maintenance and code hardening</li>
+              <li>Delivered as a patch or pull request with logs</li>
             </ul>
             <div class="price-box">
               <div class="price-label">Sample Pricing Range</div>
-              <div class="price-value">$150 – $900+</div>
-              <div class="price-note">Fixed scope, or $75 – $125/hr</div>
+              <div class="price-val">$150 – $900+</div>
+              <div class="price-note">Fixed scope, or $75 – $125/hr maintenance</div>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="btn btn-secondary btn-sm" data-inspect-demo="bugfix">Inspect Demo</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-scope-quote="bugfix">Scope Quote →</button>
             </div>
           </article>
         </div>
+
+        <!-- Deliverable & Verification Sandbox -->
+        <div id="deliverable-sandbox" class="terminal-shell" aria-label="Deliverable and Verification Sandbox">
+          <div class="term-header">
+            <div style="display:flex; align-items:center;">
+              <span class="term-dots" aria-hidden="true">
+                <span class="term-dot dot-r"></span>
+                <span class="term-dot dot-y"></span>
+                <span class="term-dot dot-g"></span>
+              </span>
+              <span id="sandbox-title" class="term-title">deliverable-sandbox — python-cli/csv-reconciler</span>
+            </div>
+            <button type="button" id="run-verification-btn" class="btn btn-primary btn-sm">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+              Run Verification
+            </button>
+          </div>
+
+          <div class="sandbox-controls">
+            <div class="tab-row" role="tablist" aria-label="Select demo service">
+              <button type="button" class="term-tab active" role="tab" aria-selected="true" data-sandbox-service="python">01 · Python CLI</button>
+              <button type="button" class="term-tab" role="tab" aria-selected="false" data-sandbox-service="api">02 · Webhook API</button>
+              <button type="button" class="term-tab" role="tab" aria-selected="false" data-sandbox-service="bugfix">03 · Timezone Fix</button>
+            </div>
+            <div class="tab-row" role="tablist" aria-label="Select sandbox view">
+              <button type="button" class="term-tab active" role="tab" aria-selected="true" data-sandbox-view="test">Test Run</button>
+              <button type="button" class="term-tab" role="tab" aria-selected="false" data-sandbox-view="code">Code Excerpt</button>
+              <button type="button" class="term-tab" role="tab" aria-selected="false" data-sandbox-view="package">Handoff Package</button>
+            </div>
+            <span id="sandbox-status" class="term-status">READY · SAMPLE OUTPUT</span>
+          </div>
+
+          <pre id="sandbox-output" class="term-body"></pre>
+
+          <div class="term-footer">
+            <span id="sandbox-meta">Illustrative sanitized deliverable artifact · zero client data shown</span>
+            <span id="sandbox-hash">manifest: sha256 verified</span>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section id="fulfillment">
+    <!-- Interactive Quote Estimator -->
+    <section id="estimator">
       <div class="container">
         <div class="section-head">
-          <h2>Fulfillment, Delivery &amp; Privacy</h2>
-          <p class="section-desc">
-            Clear expectations for how digital software services are scoped, delivered, billed,
-            and protected.
-          </p>
+          <div>
+            <div class="section-kicker">02 · Instant Planning</div>
+            <h2>Project Scope &amp; Quote Estimator</h2>
+            <p class="section-desc">
+              Configure billing mode, complexity or hours, add-ons, and handoff format to see a
+              live non-binding USD estimate—then load it directly into your project brief.
+            </p>
+          </div>
         </div>
 
-        <div class="grid-2">
+        <div class="estimator-grid">
           <div class="panel">
-            <h3>Digital Delivery &amp; Fulfillment Policy</h3>
-            <ul>
-              <li>
-                <strong>No physical shipping:</strong> All deliverables are provided digitally as
-                source code archives (<code>.zip</code>), patches, or Git repository pull requests.
-              </li>
-              <li>
-                <strong>Typical turnaround:</strong> Most fixed-scope engagements are delivered
-                within <strong>2–10 business days</strong> from kickoff, depending on scope and
-                timely access to required specifications or repositories.
-              </li>
-              <li>
-                <strong>Billing terms:</strong> Projects are billed in USD via Stripe Checkout /
-                Payment Links or approved client escrow platforms. There are no recurring
-                subscriptions unless expressly agreed to in writing.
-              </li>
-            </ul>
-          </div>
+            <div class="field-block">
+              <span class="form-label">Billing Mode</span>
+              <div class="segmented" role="group" aria-label="Billing Mode">
+                <button type="button" id="mode-fixed-btn" class="seg-btn active" data-billing-mode="fixed">Fixed-Scope Deliverable</button>
+                <button type="button" id="mode-hourly-btn" class="seg-btn" data-billing-mode="hourly">Hourly Maintenance ($75 – $125/hr)</button>
+              </div>
+            </div>
 
-          <div class="panel">
-            <h3>Privacy &amp; Payment Security</h3>
-            <p>
-              Client repositories, sample datasets, and project communications are used solely to
-              complete the agreed engagement and are never sold or shared with third parties.
-            </p>
-            <p>
-              All card and bank payments are processed securely by Stripe (or your selected escrow
-              platform). <strong>Belcovson Software &amp; Automation</strong> does not collect,
-              process, or store raw payment card numbers.
-            </p>
-            <div class="callout-ok">
-              Every fixed-scope project is confirmed in writing before payment is requested, with
-              clear deliverables and acceptance criteria.
+            <div class="field-block">
+              <label for="est-service" class="form-label">Service Track</label>
+              <select id="est-service" class="select">
+                <option value="python">Custom Python &amp; CLI Automation Tools</option>
+                <option value="api">API Integrations &amp; Webhook Pipelines</option>
+                <option value="bugfix">Software Bug Fixes, Testing &amp; Code Maintenance</option>
+              </select>
+            </div>
+
+            <div id="fixed-tier-block" class="field-block">
+              <span class="form-label">Complexity Tier</span>
+              <div class="tier-grid" role="group" aria-label="Complexity tier">
+                <button type="button" class="tier-btn active" data-tier="focused">
+                  <strong>Focused Utility</strong>
+                  <span>Single script, endpoint, or targeted fix</span>
+                </button>
+                <button type="button" class="tier-btn" data-tier="standard">
+                  <strong>Standard Workflow</strong>
+                  <span>Multi-step pipeline with validation &amp; tests</span>
+                </button>
+                <button type="button" class="tier-btn" data-tier="pipeline">
+                  <strong>Multi-System Pipeline</strong>
+                  <span>Multiple integrations, retries &amp; docs</span>
+                </button>
+              </div>
+            </div>
+
+            <div id="hourly-slider-block" class="field-block hidden">
+              <div class="range-header">
+                <label for="est-hours" class="form-label" style="margin:0;">Estimated Hours Cap</label>
+                <span id="est-hours-label" class="range-value">8 hrs</span>
+              </div>
+              <input type="range" id="est-hours" min="2" max="40" step="2" value="8">
+              <div style="display:flex; justify-content:space-between; font-size:0.75rem; color:var(--muted); margin-top:4px;" class="mono">
+                <span>2 hrs</span>
+                <span>20 hrs</span>
+                <span>40 hrs</span>
+              </div>
+            </div>
+
+            <div class="field-block">
+              <span class="form-label">Deliverable Add-Ons</span>
+              <div class="check-list">
+                <label class="check-item">
+                  <input type="checkbox" id="addon-tests">
+                  <div>
+                    <strong>Extended Edge-Case Pytest Suite</strong>
+                    <span>Malformed inputs, boundary cases, and fixture-backed regression checks (+$120 / +1.5h)</span>
+                  </div>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" id="addon-docker">
+                  <div>
+                    <strong>Docker / Scheduled Cron Packaging</strong>
+                    <span>Containerfile or cron wrapper with environment variable template (+$180 / +2h)</span>
+                  </div>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" id="addon-priority">
+                  <div>
+                    <strong>Priority Turnaround (+20%)</strong>
+                    <span>Expedited scheduling ahead of standard queue window</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <div class="field-block">
+              <label for="est-handoff" class="form-label">Preferred Handoff Format</label>
+              <select id="est-handoff" class="select">
+                <option value="Clean .zip Source Archive">Clean .zip Source Archive</option>
+                <option value="GitHub Pull Request / Patch">GitHub Pull Request / Patch</option>
+                <option value="CLI Package + Setup Guide">CLI Package + Setup Guide</option>
+              </select>
             </div>
           </div>
+
+          <aside class="summary-card" aria-live="polite" aria-label="Non-Binding Estimate Summary">
+            <span class="summary-badge">Non-Binding Estimate</span>
+            <p id="est-price-output" class="est-price">$250 – $400</p>
+            <p class="est-meta">
+              Est. turnaround: <strong id="est-turnaround-output">2–3 business days</strong><br>
+              Mode: <span id="est-mode-output" class="mono">Fixed-Scope Deliverable</span>
+            </p>
+            <ul id="est-scope-list" class="scope-list"></ul>
+            <button type="button" id="load-scope-btn" class="btn btn-primary" style="width:100%;">
+              Load Scope into Project Brief
+            </button>
+            <p class="summary-note">
+              Final USD pricing and written acceptance criteria are always confirmed before any
+              Stripe Payment Link or invoice is issued.
+            </p>
+          </aside>
         </div>
       </div>
     </section>
 
+    <!-- Stripe-Compliant Policies & FAQ -->
     <section id="policies">
       <div class="container">
         <div class="section-head">
-          <h2>Refund, Cancellation &amp; Dispute Policy</h2>
-          <p class="section-desc">
-            Fair, straightforward protections for every project delivered by Belcovson Software
-            &amp; Automation.
-          </p>
+          <div>
+            <div class="section-kicker">03 · Policies &amp; Compliance</div>
+            <h2>Fulfillment, Refunds &amp; Privacy</h2>
+            <p class="section-desc">
+              Every policy below applies to engagements billed by Belcovson Software &amp;
+              Automation. Use the filter pills to spotlight a specific policy area.
+            </p>
+          </div>
+
+          <div class="pill-group" role="group" aria-label="Highlight policy category">
+            <button type="button" class="filter-pill active" data-policy-filter="all">All Policies</button>
+            <button type="button" class="filter-pill" data-policy-filter="delivery">Delivery &amp; Billing</button>
+            <button type="button" class="filter-pill" data-policy-filter="refunds">Refunds &amp; Disputes</button>
+            <button type="button" class="filter-pill" data-policy-filter="privacy">Privacy &amp; Security</button>
+          </div>
         </div>
 
-        <div class="panel">
-          <ul class="policy-list">
-            <li>
-              <strong>Pre-Start Cancellations</strong>
-              Cancellations before work begins receive a <strong>full refund</strong>.
-            </li>
-            <li>
-              <strong>Fixed-Scope Review Period &amp; Remediation</strong>
-              Fixed-scope projects include a review period before final handoff. If delivered
-              software fails to meet the written acceptance criteria and cannot be resolved within
-              <strong>5 business days</strong>, a <strong>partial or full refund</strong> is issued
-              based on the unfulfilled scope.
-            </li>
-            <li>
-              <strong>Billing &amp; Project Disputes</strong>
-              Billing or project disputes can be sent directly to
-              <a href="mailto:belcovsontechnologies@gmail.com">belcovsontechnologies@gmail.com</a> for prompt,
-              good-faith resolution before initiating a chargeback.
-            </li>
-          </ul>
-          <p class="small-note">
-            Approved refunds are issued back to the original payment method. Please include your
-            invoice or payment reference when contacting support regarding a cancellation or refund.
-          </p>
+        <div class="policy-grid" id="policy-grid">
+          <article class="policy-card" data-policy-card="delivery">
+            <h3>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
+              Digital Delivery &amp; Fulfillment Policy
+            </h3>
+            <ul>
+              <li><strong>No physical shipping:</strong> All deliverables are digital software outputs delivered as a clean <code>.zip</code> archive, unified patch, or Git repository pull request.</li>
+              <li><strong>Typical turnaround:</strong> 2–10 business days depending on written scope and access to required inputs.</li>
+              <li><strong>USD billing:</strong> Billed via Stripe Checkout / Payment Links or approved escrow platforms. No recurring subscriptions unless explicitly agreed in writing.</li>
+            </ul>
+          </article>
+
+          <article class="policy-card" data-policy-card="refunds">
+            <h3>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+              Refund, Cancellation &amp; Dispute Policy
+            </h3>
+            <ul>
+              <li><strong>Before work starts:</strong> Cancellations prior to kickoff receive a <strong>100% full refund</strong>.</li>
+              <li><strong>5-business-day review &amp; remediation:</strong> Fixed-scope work includes a 5-business-day review period. If delivered software fails to meet the written acceptance criteria and cannot be resolved within 5 business days, a partial or full refund is issued.</li>
+              <li><strong>Dispute resolution:</strong> Email <a href="mailto:belcovsontechnologies@gmail.com">belcovsontechnologies@gmail.com</a> for good-faith resolution before initiating a chargeback. Approved refunds return to the original payment method.</li>
+            </ul>
+          </article>
+
+          <article class="policy-card" data-policy-card="privacy">
+            <h3>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+              Privacy &amp; Payment Security
+            </h3>
+            <p>
+              Client data, sample datasets, and private repositories are used exclusively to
+              deliver the agreed project and are never sold or shared with third parties.
+            </p>
+            <p>
+              Stripe processes payments securely. Raw card numbers are never collected, processed,
+              or stored by <strong>Belcovson Software &amp; Automation</strong>.
+            </p>
+          </article>
+        </div>
+
+        <h3 style="margin: 26px 0 12px; font-size: 1.08rem;">Client FAQ</h3>
+        <div class="faq-list" id="faq-list">
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-1">
+              <span>How do written scoping and Stripe Payment Links work?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div id="faq-panel-1" class="faq-panel">
+              Send your project brief by email. Within 2 business days you receive a written scope
+              document with exact deliverables, acceptance criteria, timeline, and fixed USD price.
+              Once you approve the scope, you receive a secure Stripe Payment Link (or escrow
+              milestone) and kickoff begins immediately after confirmation.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-2">
+              <span>What is included inside a .zip or pull request handoff?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div id="faq-panel-2" class="faq-panel">
+              Standalone deliverables ship as a clean <code>.zip</code> archive containing source
+              code (<code>src/</code>), automated tests (<code>tests/</code>), pinned
+              <code>requirements.txt</code>, plain-English <code>README.md</code>,
+              <code>DELIVERY_NOTES.md</code>, and a <code>MANIFEST_SHA256.txt</code> checksum list.
+              Existing-repo work ships as a focused branch/PR or unified <code>changes.patch</code>
+              plus captured test output logs.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-3">
+              <span>Should I share live API keys or raw production data?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div id="faq-panel-3" class="faq-panel">
+              No. Please share anonymized sample fixtures and a <code>.env.example</code> listing
+              required variable names only. Live credentials stay in your own hosting environment
+              and are never committed to source control or sent inside deliverable archives.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-4">
+              <span>How do post-handoff review, revisions, and refunds work?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div id="faq-panel-4" class="faq-panel">
+              Fixed-scope deliverables include a 5-business-day review and remediation window after
+              handoff. Any defect against the written acceptance criteria is fixed at no extra cost
+              within 5 business days—or a partial or full refund is issued back to your original
+              payment method.
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
+    <!-- Structured Project Brief Builder & Contact -->
     <section id="contact">
       <div class="container">
         <div class="section-head">
-          <h2>Customer Support &amp; Contact</h2>
-          <p class="section-desc">
-            Questions about project scope, pricing, delivery status, billing, or support? Reach out
-            directly below.
-          </p>
+          <div>
+            <div class="section-kicker">04 · Start A Project</div>
+            <h2>Project Brief &amp; Direct Support</h2>
+            <p class="section-desc">
+              Draft your brief below and watch the formatted preview update live—then launch it
+              in your email app or copy it to clipboard with one click.
+            </p>
+          </div>
         </div>
 
-        <div class="panel">
-          <h3>Belcovson Software &amp; Automation</h3>
-          <p>Anna Belcovson — Independent Software &amp; Automation Services</p>
-          <a class="contact-email" href="mailto:belcovsontechnologies@gmail.com">belcovsontechnologies@gmail.com</a>
-          <p>
-            <strong>Response timeframe:</strong> Within <strong>2 business days</strong>
-            (Monday–Friday, US Eastern Time).
-          </p>
-          <p class="small-note">
-            For new project inquiries, include a short description of your goal, any relevant
-            file formats or APIs, and your target timeline.
-          </p>
+        <div class="contact-grid">
+          <div class="panel">
+            <div class="form-row-2 field-block">
+              <div>
+                <label for="brief-name" class="form-label">Client Name</label>
+                <input type="text" id="brief-name" class="input" placeholder="Alex Rivera">
+              </div>
+              <div>
+                <label for="brief-email" class="form-label">Reply Email</label>
+                <input type="email" id="brief-email" class="input" placeholder="alex@company.com">
+              </div>
+            </div>
+
+            <div class="form-row-2 field-block">
+              <div>
+                <label for="brief-service-budget" class="form-label">Service &amp; Estimated Budget</label>
+                <input type="text" id="brief-service-budget" class="input" placeholder="e.g., Python CLI Automation · $450 – $750">
+              </div>
+              <div>
+                <label for="brief-timeline" class="form-label">Target Timeline</label>
+                <select id="brief-timeline" class="select">
+                  <option value="Flexible (1–2 weeks)">Flexible (1–2 weeks)</option>
+                  <option value="Standard (3–5 business days)">Standard (3–5 business days)</option>
+                  <option value="Priority (2–3 business days)">Priority (2–3 business days)</option>
+                  <option value="Ongoing / Hourly Maintenance">Ongoing / Hourly Maintenance</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field-block">
+              <label for="brief-inputs" class="form-label">File Formats / APIs / Repo Involved</label>
+              <input type="text" id="brief-inputs" class="input" placeholder="e.g., CSV exports, Excel .xlsx, Stripe webhooks, GitHub repo">
+            </div>
+
+            <div class="field-block">
+              <label for="brief-goal" class="form-label">Project Goal &amp; Acceptance Criteria</label>
+              <textarea id="brief-goal" class="textarea" placeholder="Describe the workflow or bug, expected output, and what defines done..."></textarea>
+            </div>
+
+            <div class="action-bar">
+              <a id="open-email-btn" class="btn btn-primary" href="mailto:belcovsontechnologies@gmail.com">Open in Email App</a>
+              <button type="button" id="copy-brief-btn" class="btn btn-secondary">Copy Formatted Brief</button>
+              <button type="button" id="example-brief-btn" class="btn btn-ghost">Load Example Brief</button>
+              <button type="button" id="reset-brief-btn" class="btn btn-secondary">Reset</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="support-card">
+              <div class="standards-title" style="margin-bottom:6px;">Direct Support &amp; Billing</div>
+              <p style="margin:0; font-size:0.9rem; color:var(--text-soft);">
+                <strong>Belcovson Software &amp; Automation</strong><br>
+                <span style="color:var(--muted); font-size:0.84rem;">Anna Belcovson — Independent Software &amp; Automation Services</span>
+              </p>
+              <div class="support-row">
+                <a class="support-email" href="mailto:belcovsontechnologies@gmail.com">belcovsontechnologies@gmail.com</a>
+                <button type="button" id="copy-support-email-btn" class="btn btn-secondary btn-sm">Copy Email</button>
+              </div>
+              <p style="margin:0; font-size:0.84rem; color:var(--muted);">
+                <strong>Response timeframe:</strong> within 2 business days (Mon–Fri, US Eastern Time).
+              </p>
+            </div>
+
+            <div class="terminal-shell" aria-label="Live Inquiry Preview">
+              <div class="term-header">
+                <div style="display:flex; align-items:center;">
+                  <span class="term-dots" aria-hidden="true">
+                    <span class="term-dot dot-r"></span>
+                    <span class="term-dot dot-y"></span>
+                    <span class="term-dot dot-g"></span>
+                  </span>
+                  <span class="term-title">live-inquiry-preview.txt</span>
+                </div>
+                <span class="mono" style="font-size:0.72rem; color:#34d399;">SYNCED</span>
+              </div>
+              <pre id="brief-preview" class="term-body" style="min-height: 245px; font-size: 0.78rem;"></pre>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -694,8 +1773,659 @@
   <footer>
     <div class="container footer-inner">
       <div>&copy; 2026 Belcovson Software &amp; Automation (Anna Belcovson). All rights reserved.</div>
-      <div>Support &amp; Billing: <a href="mailto:belcovsontechnologies@gmail.com">belcovsontechnologies@gmail.com</a></div>
+      <div>
+        Direct Support &amp; Billing:
+        <a href="mailto:belcovsontechnologies@gmail.com">belcovsontechnologies@gmail.com</a>
+      </div>
     </div>
   </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <span class="toast-dot" aria-hidden="true"></span>
+    <span id="toast-msg"></span>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var SUPPORT_EMAIL = 'belcovsontechnologies@gmail.com';
+
+      var SANDBOX_DATA = {
+        python: {
+          title: 'deliverable-sandbox — python-cli/csv-reconciler',
+          meta: 'Sample: Standalone CSV/Excel reconciler CLI · Python 3.12 · zero live client data',
+          hash: 'zip sha256: 9f4c2a8e1b07…d3a1',
+          verifySteps: [
+            '$ python -m pytest -q',
+            'collecting ... collected 12 items',
+            'tests/test_reconcile.py ......                                   [ 50%]',
+            'tests/test_cli_exports.py ......                                 [100%]',
+            '12 passed in 0.42s',
+            '$ python scripts/verify_archive.py deliverable.zip',
+            '[OK] excluded: .git/, .venv/, __pycache__/, .env',
+            '[OK] MANIFEST_SHA256.txt verified (7/7 files match)',
+            'STATUS: PASS — ready for client handoff.'
+          ],
+          views: {
+            test: [
+              '$ reconcile-csv --ledger sample_ledger.csv --payout payouts.xlsx --out report.csv',
+              '[INFO] Loaded 1,240 ledger rows and 1,238 payout rows',
+              '[INFO] Matched: 1,236 | Rounding delta (<= $0.02): 2 | Unmatched: 4',
+              '[OK]   Wrote report.csv + exceptions_summary.json',
+              '',
+              '$ pytest -q',
+              '............                                                     [100%]',
+              '12 passed in 0.42s'
+            ].join('\n'),
+            code: [
+              'def reconcile_rows(ledger: list[Row], payouts: list[Row]) -> Report:',
+              '    """Match normalized invoice IDs with strict Decimal precision."""',
+              '    index = {r.invoice_id.strip().upper(): r for r in payouts}',
+              '    matched, exceptions = [], []',
+              '    for item in ledger:',
+              '        target = index.pop(item.invoice_id.strip().upper(), None)',
+              '        if target is None:',
+              '            exceptions.append(ExceptionRow(item.invoice_id, "missing_payout"))',
+              '            continue',
+              '        delta = (item.amount - target.amount).quantize(Decimal("0.01"))',
+              '        matched.append(MatchRow(item.invoice_id, item.amount, delta))',
+              '    return Report(matched=matched, exceptions=exceptions)'
+            ].join('\n'),
+            package: [
+              'csv-reconciler-deliverable.zip',
+              '├── src/reconciler.py          # Core Decimal matching engine',
+              '├── src/cli.py                 # One-command argparse CLI',
+              '├── tests/test_reconcile.py    # 12 edge-case pytest checks',
+              '├── requirements.txt           # Pinned minimal dependencies',
+              '├── README.md                  # Quickstart & sample commands',
+              '├── DELIVERY_NOTES.md          # Acceptance criteria checklist',
+              '└── MANIFEST_SHA256.txt        # Integrity checksums (verified)'
+            ].join('\n')
+          }
+        },
+        api: {
+          title: 'deliverable-sandbox — api/webhook-relay',
+          meta: 'Sample: HMAC-SHA256 webhook verifier & retry pipeline · zero live secrets',
+          hash: 'zip sha256: 4a19e6c0d822…f509',
+          verifySteps: [
+            '$ python -m pytest tests/test_webhook.py -v',
+            'test_valid_signature_accepted ........................ PASSED',
+            'test_invalid_hmac_rejected_401 ....................... PASSED',
+            'test_expired_timestamp_rejected_400 .................. PASSED',
+            'test_duplicate_event_id_is_idempotent ................ PASSED',
+            'test_retry_backoff_on_503_succeeds ................... PASSED',
+            '5 passed in 0.29s',
+            '[OK] No raw secrets or PII logged',
+            'STATUS: PASS — verified webhook relay artifact.'
+          ],
+          views: {
+            test: [
+              '$ pytest tests/test_webhook.py -v',
+              'tests/test_webhook.py::test_valid_signature_accepted PASSED      [ 20%]',
+              'tests/test_webhook.py::test_invalid_hmac_rejected_401 PASSED     [ 40%]',
+              'tests/test_webhook.py::test_expired_timestamp_rejected_400 PASSED [ 60%]',
+              'tests/test_webhook.py::test_duplicate_event_id_is_idempotent PASSED [ 80%]',
+              'tests/test_webhook.py::test_retry_backoff_on_503_succeeds PASSED [100%]',
+              '',
+              '5 passed in 0.29s'
+            ].join('\n'),
+            code: [
+              'def verify_hmac_signature(raw_body: bytes, header_sig: str, secret: str) -> bool:',
+              '    """Constant-time HMAC-SHA256 signature verification."""',
+              '    digest = hmac.new(secret.encode("utf-8"), raw_body, hashlib.sha256).hexdigest()',
+              '    return hmac.compare_digest(digest, header_sig.strip())',
+              '',
+              'def dispatch_with_retry(post_fn, payload: dict, retries: int = 3) -> dict:',
+              '    for attempt in range(retries):',
+              '        status, body = post_fn(payload)',
+              '        if 200 <= status < 300:',
+              '            return {"ok": True, "attempt": attempt + 1}',
+              '        time.sleep(0.5 * (2 ** attempt))',
+              '    raise DeliveryError(f"upstream failed after {retries} attempts")'
+            ].join('\n'),
+            package: [
+              'webhook-relay-deliverable.zip',
+              '├── src/verifier.py            # Constant-time HMAC verifier',
+              '├── src/relay.py               # Idempotent forwarder + retries',
+              '├── tests/test_webhook.py      # Signature & failure tests',
+              '├── .env.example               # Variable names only (no keys)',
+              '├── requirements.txt           # Pinned dependencies',
+              '├── README.md                  # Deployment & smoke test guide',
+              '└── MANIFEST_SHA256.txt        # Integrity checksums (verified)'
+            ].join('\n')
+          }
+        },
+        bugfix: {
+          title: 'deliverable-sandbox — bugfix/dst-timezone-window',
+          meta: 'Sample: Unified diff + regression test for DST boundary bug',
+          hash: 'patch sha256: c77d314b90fe…8a21',
+          verifySteps: [
+            '$ git apply --check changes.patch',
+            '[OK] Clean patch applies with zero conflicts',
+            '$ python -m pytest tests/test_billing_window.py -v',
+            'test_est_standard_window ............................. PASSED',
+            'test_spring_forward_dst_transition ................... PASSED',
+            'test_fall_back_dst_transition ........................ PASSED',
+            'test_utc_midnight_rollover ........................... PASSED',
+            '4 passed in 0.18s',
+            'STATUS: PASS — minimal PR & regression tests ready.'
+          ],
+          views: {
+            test: [
+              '$ pytest tests/test_billing_window.py -v',
+              'test_est_standard_window ............................. PASSED    [ 25%]',
+              'test_spring_forward_dst_transition ................... PASSED    [ 50%]',
+              'test_fall_back_dst_transition ........................ PASSED    [ 75%]',
+              'test_utc_midnight_rollover ........................... PASSED    [100%]',
+              '',
+              '4 passed in 0.18s | diff: 2 files changed, +31/-4 lines'
+            ].join('\n'),
+            code: [
+              '--- a/src/billing_window.py',
+              '+++ b/src/billing_window.py',
+              '@@ -14,7 +14,8 @@ from datetime import datetime, timedelta, timezone',
+              ' def next_cutoff_utc(local_ts: datetime, tz: ZoneInfo) -> datetime:',
+              '-    naive = local_ts.replace(tzinfo=None) + timedelta(hours=24)',
+              '-    return naive.replace(tzinfo=tz).astimezone(timezone.utc)',
+              '+    # Compute wall-clock boundary in UTC before converting to avoid DST drift',
+              '+    aware = local_ts if local_ts.tzinfo else local_ts.replace(tzinfo=tz)',
+              '+    return (aware.astimezone(timezone.utc) + timedelta(hours=24))'
+            ].join('\n'),
+            package: [
+              'GitHub Pull Request / Patch Handoff',
+              '├── Branch: fix/dst-cutoff-window',
+              '├── changes.patch              # Minimal unified diff (+31/-4)',
+              '├── tests/test_billing_window.py # DST regression coverage',
+              '├── test_output.log            # Captured pytest run (exit 0)',
+              '└── PR_SUMMARY.md              # Root cause & verification note'
+            ].join('\n')
+          }
+        }
+      };
+
+      var FIXED_BASE = {
+        python: {
+          label: 'Custom Python & CLI Automation Tools',
+          focused: { low: 250, high: 400, days: [2, 3] },
+          standard: { low: 500, high: 900, days: [3, 5] },
+          pipeline: { low: 950, high: 1500, days: [5, 10] }
+        },
+        api: {
+          label: 'API Integrations & Webhook Pipelines',
+          focused: { low: 350, high: 550, days: [2, 4] },
+          standard: { low: 700, high: 1200, days: [4, 7] },
+          pipeline: { low: 1250, high: 2000, days: [6, 10] }
+        },
+        bugfix: {
+          label: 'Software Bug Fixes, Testing & Code Maintenance',
+          focused: { low: 150, high: 300, days: [1, 2] },
+          standard: { low: 325, high: 600, days: [2, 4] },
+          pipeline: { low: 600, high: 900, days: [4, 7] }
+        }
+      };
+
+      var state = {
+        sandboxService: 'python',
+        sandboxView: 'test',
+        billingMode: 'fixed',
+        tier: 'focused',
+        verifyTimer: null
+      };
+
+      var toastTimer = null;
+      function showToast(msg) {
+        var toastEl = document.getElementById('toast');
+        var msgEl = document.getElementById('toast-msg');
+        msgEl.textContent = msg;
+        toastEl.classList.add('show');
+        if (toastTimer) { clearTimeout(toastTimer); }
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove('show');
+        }, 3200);
+      }
+
+      function copyText(text, okMsg) {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast(okMsg);
+          }).catch(function () {
+            fallbackCopy(text, okMsg);
+          });
+        } else {
+          fallbackCopy(text, okMsg);
+        }
+      }
+
+      function fallbackCopy(text, okMsg) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(okMsg);
+        } catch (err) {
+          showToast('Copy unavailable — please select text manually.');
+        }
+        document.body.removeChild(ta);
+      }
+
+      /* Theme Toggle */
+      var themeBtn = document.getElementById('theme-toggle');
+      var sunIcon = document.getElementById('theme-icon-sun');
+      var moonIcon = document.getElementById('theme-icon-moon');
+
+      function applyTheme(theme) {
+        var t = theme === 'light' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', t);
+        themeBtn.setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false');
+        if (t === 'dark') {
+          sunIcon.classList.remove('hidden');
+          moonIcon.classList.add('hidden');
+        } else {
+          sunIcon.classList.add('hidden');
+          moonIcon.classList.remove('hidden');
+        }
+        try {
+          localStorage.setItem('belcovson_theme', t);
+        } catch (e) {}
+      }
+
+      var savedTheme = 'dark';
+      try {
+        savedTheme = localStorage.getItem('belcovson_theme') || 'dark';
+      } catch (e) {}
+      applyTheme(savedTheme);
+
+      themeBtn.addEventListener('click', function () {
+        var cur = document.documentElement.getAttribute('data-theme');
+        var next = cur === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+        showToast('Switched to ' + next + ' mode.');
+      });
+
+      /* Mobile Menu */
+      var mobileBtn = document.getElementById('mobile-menu-btn');
+      var mobileDrawer = document.getElementById('mobile-drawer');
+      function closeDrawer() {
+        mobileDrawer.classList.remove('open');
+        mobileBtn.setAttribute('aria-expanded', 'false');
+      }
+      mobileBtn.addEventListener('click', function () {
+        var isOpen = mobileDrawer.classList.toggle('open');
+        mobileBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      });
+      mobileDrawer.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', closeDrawer);
+      });
+      document.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Escape' && mobileDrawer.classList.contains('open')) {
+          closeDrawer();
+        }
+      });
+
+      /* Copy Email Buttons */
+      document.getElementById('hero-copy-email').addEventListener('click', function () {
+        copyText(SUPPORT_EMAIL, 'Copied ' + SUPPORT_EMAIL);
+      });
+      document.getElementById('copy-support-email-btn').addEventListener('click', function () {
+        copyText(SUPPORT_EMAIL, 'Copied ' + SUPPORT_EMAIL);
+      });
+
+      /* Service Filter Pills */
+      var svcFilterPills = document.querySelectorAll('[data-service-filter]');
+      var svcCards = document.querySelectorAll('[data-service-card]');
+      svcFilterPills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          var target = pill.getAttribute('data-service-filter');
+          svcFilterPills.forEach(function (p) { p.classList.toggle('active', p === pill); });
+          svcCards.forEach(function (card) {
+            var match = target === 'all' || card.getAttribute('data-service-card') === target;
+            card.classList.toggle('is-hidden', !match);
+          });
+        });
+      });
+
+      /* Deliverable Sandbox */
+      function renderSandbox() {
+        if (state.verifyTimer) {
+          clearInterval(state.verifyTimer);
+          state.verifyTimer = null;
+        }
+        var data = SANDBOX_DATA[state.sandboxService];
+        document.getElementById('sandbox-title').textContent = data.title;
+        document.getElementById('sandbox-meta').textContent = data.meta;
+        document.getElementById('sandbox-hash').textContent = data.hash;
+        document.getElementById('sandbox-output').textContent = data.views[state.sandboxView];
+        var statusEl = document.getElementById('sandbox-status');
+        statusEl.textContent = 'READY · SAMPLE OUTPUT';
+        statusEl.classList.remove('running');
+
+        document.querySelectorAll('[data-sandbox-service]').forEach(function (btn) {
+          var act = btn.getAttribute('data-sandbox-service') === state.sandboxService;
+          btn.classList.toggle('active', act);
+          btn.setAttribute('aria-selected', act ? 'true' : 'false');
+        });
+        document.querySelectorAll('[data-sandbox-view]').forEach(function (btn) {
+          var act = btn.getAttribute('data-sandbox-view') === state.sandboxView;
+          btn.classList.toggle('active', act);
+          btn.setAttribute('aria-selected', act ? 'true' : 'false');
+        });
+        svcCards.forEach(function (card) {
+          card.classList.toggle('is-selected', card.getAttribute('data-service-card') === state.sandboxService);
+        });
+      }
+
+      document.querySelectorAll('[data-sandbox-service]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.sandboxService = btn.getAttribute('data-sandbox-service');
+          renderSandbox();
+        });
+      });
+
+      document.querySelectorAll('[data-sandbox-view]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.sandboxView = btn.getAttribute('data-sandbox-view');
+          renderSandbox();
+        });
+      });
+
+      document.querySelectorAll('[data-inspect-demo]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.sandboxService = btn.getAttribute('data-inspect-demo');
+          state.sandboxView = 'test';
+          renderSandbox();
+          document.getElementById('deliverable-sandbox').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+      });
+
+      document.getElementById('run-verification-btn').addEventListener('click', function () {
+        if (state.verifyTimer) {
+          clearInterval(state.verifyTimer);
+          state.verifyTimer = null;
+        }
+        var data = SANDBOX_DATA[state.sandboxService];
+        var out = document.getElementById('sandbox-output');
+        var statusEl = document.getElementById('sandbox-status');
+        var steps = data.verifySteps;
+        var idx = 0;
+        out.textContent = '';
+        statusEl.textContent = 'RUNNING CHECKS…';
+        statusEl.classList.add('running');
+
+        state.verifyTimer = setInterval(function () {
+          if (idx < steps.length) {
+            out.textContent += (idx === 0 ? '' : '\n') + steps[idx];
+            idx += 1;
+          } else {
+            clearInterval(state.verifyTimer);
+            state.verifyTimer = null;
+            statusEl.textContent = 'PASS · VERIFIED';
+            statusEl.classList.remove('running');
+            showToast('Simulated verification passed for ' + data.title.split(' — ')[1] + '.');
+          }
+        }, 210);
+      });
+
+      /* Scope Estimator */
+      var estServiceEl = document.getElementById('est-service');
+      var estHoursEl = document.getElementById('est-hours');
+      var estHoursLabel = document.getElementById('est-hours-label');
+      var addonTestsEl = document.getElementById('addon-tests');
+      var addonDockerEl = document.getElementById('addon-docker');
+      var addonPriorityEl = document.getElementById('addon-priority');
+      var estHandoffEl = document.getElementById('est-handoff');
+      var fixedTierBlock = document.getElementById('fixed-tier-block');
+      var hourlySliderBlock = document.getElementById('hourly-slider-block');
+
+      function fmtUsd(val) {
+        return '$' + Math.round(val).toLocaleString('en-US');
+      }
+
+      function computeEstimate() {
+        var svcKey = estServiceEl.value;
+        var svc = FIXED_BASE[svcKey];
+        var handoff = estHandoffEl.value;
+        var low = 0;
+        var high = 0;
+        var turnaround = '';
+        var modeText = '';
+        var items = [];
+
+        if (state.billingMode === 'fixed') {
+          var tier = svc[state.tier];
+          low = tier.low;
+          high = tier.high;
+          var dMin = tier.days[0];
+          var dMax = tier.days[1];
+          modeText = 'Fixed-Scope Deliverable';
+          items.push(svc.label + ' (' + state.tier + ' tier)');
+          if (addonTestsEl.checked) {
+            low += 120;
+            high += 120;
+            items.push('Extended edge-case pytest suite (+$120)');
+          }
+          if (addonDockerEl.checked) {
+            low += 180;
+            high += 180;
+            dMax += 1;
+            items.push('Docker / scheduled cron packaging (+$180)');
+          }
+          if (addonPriorityEl.checked) {
+            low = Math.round((low * 1.2) / 5) * 5;
+            high = Math.round((high * 1.2) / 5) * 5;
+            dMin = Math.max(1, dMin - 1);
+            dMax = Math.max(dMin + 1, Math.ceil(dMax * 0.7));
+            items.push('Priority scheduling (+20%)');
+          }
+          turnaround = dMin + '–' + dMax + ' business days';
+        } else {
+          var hrs = parseInt(estHoursEl.value, 10) || 8;
+          estHoursLabel.textContent = hrs + ' hrs';
+          var effHrs = hrs;
+          if (addonTestsEl.checked) { effHrs += 1.5; items.push('Extended edge-case pytest suite (+1.5 hrs)'); }
+          if (addonDockerEl.checked) { effHrs += 2; items.push('Docker / scheduled cron packaging (+2 hrs)'); }
+          low = effHrs * 75;
+          high = effHrs * 125;
+          if (addonPriorityEl.checked) {
+            low *= 1.2;
+            high *= 1.2;
+            items.push('Priority scheduling (+20%)');
+          }
+          var hDaysLow = Math.max(1, Math.ceil(effHrs / 8));
+          var hDaysHigh = Math.max(hDaysLow + 1, Math.ceil(effHrs / 4));
+          turnaround = hDaysLow + '–' + hDaysHigh + ' business days';
+          modeText = 'Hourly Maintenance ($75 – $125/hr)';
+          items.unshift(svc.label + ' (' + hrs + ' hr cap)');
+        }
+
+        items.push('Handoff: ' + handoff);
+        items.push('README, setup instructions & 5-business-day review period');
+
+        var priceStr = fmtUsd(low) + ' – ' + fmtUsd(high);
+        document.getElementById('est-price-output').textContent = priceStr;
+        document.getElementById('est-turnaround-output').textContent = turnaround;
+        document.getElementById('est-mode-output').textContent = modeText;
+
+        var ul = document.getElementById('est-scope-list');
+        ul.innerHTML = '';
+        items.forEach(function (txt) {
+          var li = document.createElement('li');
+          li.textContent = txt;
+          ul.appendChild(li);
+        });
+
+        return {
+          serviceLabel: svc.label,
+          priceStr: priceStr,
+          turnaround: turnaround,
+          modeText: modeText,
+          handoff: handoff,
+          items: items
+        };
+      }
+
+      document.querySelectorAll('[data-billing-mode]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.billingMode = btn.getAttribute('data-billing-mode');
+          document.querySelectorAll('[data-billing-mode]').forEach(function (b) {
+            b.classList.toggle('active', b === btn);
+          });
+          var isFixed = state.billingMode === 'fixed';
+          fixedTierBlock.classList.toggle('hidden', !isFixed);
+          hourlySliderBlock.classList.toggle('hidden', isFixed);
+          computeEstimate();
+        });
+      });
+
+      document.querySelectorAll('[data-tier]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.tier = btn.getAttribute('data-tier');
+          document.querySelectorAll('[data-tier]').forEach(function (b) {
+            b.classList.toggle('active', b === btn);
+          });
+          computeEstimate();
+        });
+      });
+
+      [estServiceEl, estHoursEl, addonTestsEl, addonDockerEl, addonPriorityEl, estHandoffEl].forEach(function (el) {
+        el.addEventListener('input', computeEstimate);
+        el.addEventListener('change', computeEstimate);
+      });
+
+      document.querySelectorAll('[data-scope-quote]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          estServiceEl.value = btn.getAttribute('data-scope-quote');
+          computeEstimate();
+          document.getElementById('estimator').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          showToast('Pre-selected ' + FIXED_BASE[estServiceEl.value].label + ' in estimator.');
+        });
+      });
+
+      /* Policy Filter */
+      var policyPills = document.querySelectorAll('[data-policy-filter]');
+      var policyCards = document.querySelectorAll('[data-policy-card]');
+      policyPills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          var target = pill.getAttribute('data-policy-filter');
+          policyPills.forEach(function (p) { p.classList.toggle('active', p === pill); });
+          policyCards.forEach(function (card) {
+            var match = card.getAttribute('data-policy-card') === target;
+            card.classList.toggle('is-highlighted', target !== 'all' && match);
+            card.classList.toggle('is-dimmed', target !== 'all' && !match);
+          });
+        });
+      });
+
+      /* FAQ Accordion */
+      document.querySelectorAll('.faq-trigger').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var expanded = btn.getAttribute('aria-expanded') === 'true';
+          var panelId = btn.getAttribute('aria-controls');
+          var panel = document.getElementById(panelId);
+          btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+          panel.classList.toggle('open', !expanded);
+        });
+      });
+
+      /* Project Brief Builder */
+      var briefName = document.getElementById('brief-name');
+      var briefEmail = document.getElementById('brief-email');
+      var briefSvcBudget = document.getElementById('brief-service-budget');
+      var briefTimeline = document.getElementById('brief-timeline');
+      var briefInputs = document.getElementById('brief-inputs');
+      var briefGoal = document.getElementById('brief-goal');
+      var briefPreview = document.getElementById('brief-preview');
+      var openEmailBtn = document.getElementById('open-email-btn');
+
+      function buildBriefText() {
+        var lines = [
+          'To: ' + SUPPORT_EMAIL,
+          'Subject: Project Brief — ' + (briefSvcBudget.value.trim() || 'Software & Automation Inquiry'),
+          '----------------------------------------',
+          'Client Name: ' + (briefName.value.trim() || '[Not provided]'),
+          'Reply Email: ' + (briefEmail.value.trim() || '[Not provided]'),
+          'Service & Est. Budget: ' + (briefSvcBudget.value.trim() || '[To be scoped]'),
+          'Target Timeline: ' + briefTimeline.value,
+          'Formats / APIs / Repo: ' + (briefInputs.value.trim() || '[None listed yet]'),
+          '',
+          'Project Goal & Acceptance Criteria:',
+          briefGoal.value.trim() || '[Describe desired workflow, bug fix, or acceptance criteria here]'
+        ];
+        return lines.join('\n');
+      }
+
+      function syncBriefPreview() {
+        var bodyText = buildBriefText();
+        briefPreview.textContent = bodyText;
+        var subj = 'Project Brief — ' + (briefSvcBudget.value.trim() || 'Software & Automation Inquiry');
+        openEmailBtn.setAttribute(
+          'href',
+          'mailto:' + SUPPORT_EMAIL +
+          '?subject=' + encodeURIComponent(subj) +
+          '&body=' + encodeURIComponent(bodyText)
+        );
+      }
+
+      [briefName, briefEmail, briefSvcBudget, briefTimeline, briefInputs, briefGoal].forEach(function (el) {
+        el.addEventListener('input', syncBriefPreview);
+        el.addEventListener('change', syncBriefPreview);
+      });
+
+      document.getElementById('load-scope-btn').addEventListener('click', function () {
+        var est = computeEstimate();
+        briefSvcBudget.value = est.serviceLabel + ' · ' + est.priceStr + ' (' + est.modeText + ')';
+        if (addonPriorityEl.checked) {
+          briefTimeline.value = 'Priority (2–3 business days)';
+        } else if (state.billingMode === 'hourly') {
+          briefTimeline.value = 'Ongoing / Hourly Maintenance';
+        }
+        var prefix = 'Estimated Scope Loaded:\n- ' + est.items.join('\n- ') + '\n\nAcceptance Criteria:\n';
+        if (!briefGoal.value.trim()) {
+          briefGoal.value = prefix;
+        } else if (briefGoal.value.indexOf('Estimated Scope Loaded:') === -1) {
+          briefGoal.value = prefix + briefGoal.value;
+        }
+        syncBriefPreview();
+        document.getElementById('contact').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        showToast('Scope loaded into project brief.');
+      });
+
+      document.getElementById('copy-brief-btn').addEventListener('click', function () {
+        copyText(buildBriefText(), 'Formatted brief copied to clipboard.');
+      });
+
+      document.getElementById('example-brief-btn').addEventListener('click', function () {
+        briefName.value = 'Jordan Patel';
+        briefEmail.value = 'jordan@northstarops.example';
+        briefSvcBudget.value = 'Custom Python & CLI Automation Tools · $500 – $900';
+        briefTimeline.value = 'Standard (3–5 business days)';
+        briefInputs.value = 'Weekly CSV exports, Excel .xlsx templates, pytest';
+        briefGoal.value = 'Build a CLI tool that merges weekly vendor CSV files into one formatted Excel summary, flags duplicate invoice IDs, and logs totals to JSON. Done when README instructions work on a clean venv and all edge-case unit tests pass.';
+        syncBriefPreview();
+        showToast('Loaded example project brief.');
+      });
+
+      document.getElementById('reset-brief-btn').addEventListener('click', function () {
+        briefName.value = '';
+        briefEmail.value = '';
+        briefSvcBudget.value = '';
+        briefTimeline.value = 'Flexible (1–2 weeks)';
+        briefInputs.value = '';
+        briefGoal.value = '';
+        syncBriefPreview();
+        showToast('Project brief cleared.');
+      });
+
+      /* Initial render */
+      renderSandbox();
+      computeEstimate();
+      syncBriefPreview();
+    })();
+  </script>
 </body>
 </html>
