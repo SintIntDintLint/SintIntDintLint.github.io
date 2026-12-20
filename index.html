@@ -537,6 +537,81 @@
       .workflow-grid { grid-template-columns: 1fr; }
     }
 
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .portfolio-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+    .portfolio-card:hover {
+      border-color: var(--accent-border);
+      transform: translateY(-2px);
+    }
+    .portfolio-card h3 {
+      margin: 0;
+      font-size: 1.12rem;
+      font-family: var(--font-mono);
+      color: var(--text);
+    }
+    .portfolio-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .portfolio-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .mini-chip {
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      color: var(--text-soft);
+    }
+    .cli-snippet {
+      margin: 0;
+      padding: 11px 13px;
+      border-radius: 9px;
+      background: var(--term-bg);
+      border: 1px solid var(--border-strong);
+      color: #5eead4;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      line-height: 1.5;
+      overflow-x: auto;
+      white-space: pre;
+    }
+    .portfolio-links {
+      margin-top: auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      padding-top: 6px;
+    }
+    .portfolio-sublink {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--accent-2);
+    }
+    @media (max-width: 960px) {
+      .portfolio-grid { grid-template-columns: 1fr; }
+    }
+
     .service-card:hover {
       border-color: var(--accent-border);
       transform: translateY(-2px);
@@ -1209,6 +1284,7 @@
 
       <nav class="nav-links" aria-label="Primary Navigation">
         <a href="#services">Services</a>
+        <a href="#portfolio">Sample Code</a>
         <a href="#estimator">Scope Estimator</a>
         <a href="#policies">Fulfillment &amp; Refunds</a>
         <a href="#contact">Project Brief &amp; Contact</a>
@@ -1235,6 +1311,7 @@
 
     <div id="mobile-drawer" class="mobile-drawer" aria-label="Mobile Navigation">
       <a href="#services">Services &amp; Deliverable Sandbox</a>
+      <a href="#portfolio">Sample Code (Open-Source Proof)</a>
       <a href="#estimator">Scope Estimator</a>
       <a href="#policies">Fulfillment &amp; Refunds</a>
       <a href="#contact">Project Brief &amp; Contact</a>
@@ -1499,6 +1576,72 @@
             <span id="sandbox-meta">Illustrative sanitized deliverable artifact · zero client data shown</span>
             <span id="sandbox-hash">manifest: sha256 verified</span>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Verified Open-Source Sample Deliverables -->
+    <section id="portfolio">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Sample Deliverables &amp; Live Code Proof</div>
+            <h2>Verified Open-Source Sample Deliverables</h2>
+            <p class="section-desc">
+              Inspect real, MIT-licensed pure-Python CLIs complete with anonymized sample
+              fixtures, passing <code>pytest</code> suites, and automated GitHub Actions CI.
+            </p>
+          </div>
+        </div>
+
+        <div class="portfolio-grid">
+          <article class="portfolio-card">
+            <div class="svc-top" style="margin-bottom:0;">
+              <span class="svc-tag">NICHE 01 · CSV RECONCILIATION</span>
+              <span class="mini-chip">MIT License</span>
+            </div>
+            <h3>ops-csv-reconciler</h3>
+            <p>
+              Reconciles expected invoices against actual payouts with <code>Decimal</code>
+              precision—normalizing whitespace/headers, skipping duplicates, flagging tolerance
+              breaches, and quarantining malformed currency rows into CSV + JSON audit reports.
+            </p>
+            <div class="portfolio-meta">
+              <span class="mini-chip">Pure Python 3 stdlib</span>
+              <span class="mini-chip">10 pytest checks</span>
+              <span class="mini-chip">GitHub Actions CI</span>
+            </div>
+            <pre class="cli-snippet">python3 src/reconciler.py --expected sample_data/expected_invoices.csv --actual sample_data/actual_payouts.csv --key "invoice id" --amount-col amount --out-dir out</pre>
+            <div class="portfolio-links">
+              <a class="btn btn-primary btn-sm" href="https://github.com/SintIntDintLint/ops-csv-reconciler" target="_blank" rel="noopener noreferrer">View GitHub Repo →</a>
+              <a class="portfolio-sublink" href="https://github.com/SintIntDintLint/ops-csv-reconciler/blob/main/tests/test_reconciler.py" target="_blank" rel="noopener noreferrer">pytest suite</a>
+              <a class="portfolio-sublink" href="https://github.com/SintIntDintLint/ops-csv-reconciler/actions/workflows/ci.yml" target="_blank" rel="noopener noreferrer">CI runs</a>
+            </div>
+          </article>
+
+          <article class="portfolio-card">
+            <div class="svc-top" style="margin-bottom:0;">
+              <span class="svc-tag">NICHE 02 · TELEMETRY &amp; LOGS</span>
+              <span class="mini-chip">MIT License</span>
+            </div>
+            <h3>shopfloor-fault-parser</h3>
+            <p>
+              Parses timestamped industrial cell alarm &amp; recovery logs, suppresses duplicate
+              chatter, pairs fault lifecycles, tracks uncleared end-of-shift alarms, and outputs
+              shift downtime Markdown + JSON metrics.
+            </p>
+            <div class="portfolio-meta">
+              <span class="mini-chip">Pure Python 3 stdlib</span>
+              <span class="mini-chip">10 pytest checks</span>
+              <span class="mini-chip">GitHub Actions CI</span>
+            </div>
+            <pre class="cli-snippet">python3 src/fault_parser.py --log sample_data/cell_alarms_sample.log --shift-hours 8 --out-dir out</pre>
+            <div class="portfolio-links">
+              <a class="btn btn-primary btn-sm" href="https://github.com/SintIntDintLint/shopfloor-fault-parser" target="_blank" rel="noopener noreferrer">View GitHub Repo →</a>
+              <a class="portfolio-sublink" href="https://github.com/SintIntDintLint/shopfloor-fault-parser/blob/main/tests/test_fault_parser.py" target="_blank" rel="noopener noreferrer">pytest suite</a>
+              <a class="portfolio-sublink" href="https://github.com/SintIntDintLint/shopfloor-fault-parser/actions/workflows/ci.yml" target="_blank" rel="noopener noreferrer">CI runs</a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
