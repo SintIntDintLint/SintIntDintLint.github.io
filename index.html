@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Belcovson Software &amp; Automation — Engineering Studio &amp; Automation Services</title>
-  <meta name="description" content="Belcovson Software &amp; Automation (Austin Belcovson): custom Python &amp; CLI automation tools, API integrations &amp; webhook pipelines, and software bug fixes, testing &amp; code maintenance.">
+  <title>Belcovson Software &amp; Automation — Industrial Controls, FANUC Robotics &amp; Python Engineering</title>
+  <meta name="description" content="Belcovson Software &amp; Automation (Austin Belcovson): Industrial controls &amp; FANUC robotics offline toolkits, custom Python &amp; CLI automation tools, API integrations &amp; webhook pipelines, and software bug fixes, testing &amp; code maintenance.">
   <style>
     :root {
       --bg: #090d16;
@@ -610,6 +610,117 @@
     }
     @media (max-width: 960px) {
       .portfolio-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Toolkits Storefront */
+    .toolkit-card {
+      background: var(--surface);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .toolkit-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .toolkit-badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      align-items: center;
+    }
+    .toolkit-checklist {
+      list-style: none;
+      margin: 14px 0 18px;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px 16px;
+      font-size: 0.87rem;
+      color: var(--text-soft);
+    }
+    .toolkit-checklist li {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+    .toolkit-checklist li::before {
+      content: "✓";
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .license-panel {
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .license-grid {
+      display: grid;
+      gap: 9px;
+      margin: 10px 0 14px;
+    }
+    .license-btn {
+      text-align: left;
+      width: 100%;
+      padding: 12px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-soft);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .license-btn:hover { border-color: var(--accent-border); }
+    .license-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--text);
+    }
+    .license-btn strong { display: block; font-size: 0.89rem; color: var(--text); }
+    .license-btn span { font-size: 0.76rem; color: var(--muted); }
+    .license-price {
+      font-family: var(--font-mono);
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .custom-callout {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--accent-2);
+      border-radius: 12px;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-sm);
+    }
+    .custom-callout p {
+      margin: 0;
+      font-size: 0.91rem;
+      color: var(--text-soft);
+      max-width: 68ch;
+    }
+    @media (max-width: 960px) {
+      .toolkit-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .toolkit-checklist { grid-template-columns: 1fr; }
     }
 
     .service-card:hover {
@@ -1285,6 +1396,7 @@
       <nav class="nav-links" aria-label="Primary Navigation">
         <a href="#services">Services</a>
         <a href="#portfolio">Sample Code</a>
+        <a href="#toolkits">Toolkits</a>
         <a href="#estimator">Scope Estimator</a>
         <a href="#policies">Fulfillment &amp; Refunds</a>
         <a href="#contact">Project Brief &amp; Contact</a>
@@ -1312,6 +1424,7 @@
     <div id="mobile-drawer" class="mobile-drawer" aria-label="Mobile Navigation">
       <a href="#services">Services &amp; Deliverable Sandbox</a>
       <a href="#portfolio">Sample Code (Open-Source Proof)</a>
+      <a href="#toolkits">Toolkits (CellAudit Pro)</a>
       <a href="#estimator">Scope Estimator</a>
       <a href="#policies">Fulfillment &amp; Refunds</a>
       <a href="#contact">Project Brief &amp; Contact</a>
@@ -1325,20 +1438,21 @@
         <div>
           <div class="status-pill">
             <span class="pulse-dot" aria-hidden="true"></span>
-            Available for fixed-scope &amp; maintenance projects
+            Industrial Controls · FANUC Robotics · Python Automation
           </div>
           <h1>Belcovson Software &amp; Automation</h1>
-          <p class="hero-subtitle">Austin Belcovson — Independent Software &amp; Automation Services</p>
+          <p class="hero-subtitle">Austin Belcovson — Industrial Controls, FANUC Robotics &amp; Python Automation Engineering</p>
           <p class="hero-copy">
-            Precision Python automation, resilient API &amp; webhook pipelines, and test-verified
-            bug fixes for operators and engineering teams. Every engagement starts with clear
-            written scope and USD pricing, and ships digitally with clean documentation and
-            reproducible checks.
+            Offline industrial robotics toolkits, precision Python automation, resilient API &amp;
+            webhook pipelines, and test-verified bug fixes for controls engineers, integrators,
+            and operations teams. Every engagement starts with clear written scope and USD
+            pricing, and ships digitally with clean documentation and reproducible checks.
           </p>
 
           <div class="hero-cta-row">
-            <a href="#estimator" class="btn btn-primary">Estimate Project Scope</a>
-            <a href="#services" class="btn btn-secondary">Explore Services</a>
+            <a href="#toolkits" class="btn btn-primary">Explore CellAudit Pro</a>
+            <a href="#estimator" class="btn btn-secondary">Estimate Project Scope</a>
+            <a href="#services" class="btn btn-secondary">Services</a>
           </div>
 
           <button type="button" id="hero-copy-email" class="email-pill" aria-label="Copy support email address">
@@ -1642,6 +1756,109 @@
               <a class="portfolio-sublink" href="https://github.com/SintIntDintLint/shopfloor-fault-parser/actions/workflows/ci.yml" target="_blank" rel="noopener noreferrer">CI runs</a>
             </div>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Commercial Toolkits & Open-Source Utilities -->
+    <section id="toolkits">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Commercial Toolkits &amp; Lead Magnet</div>
+            <h2>Commercial Offline Engineering Toolkits &amp; Open-Source Utilities</h2>
+            <p class="section-desc">
+              Air-gapped, zero-telemetry desktop browser &amp; CLI software built for real plant
+              backups—zero cloud uploads, zero external CDNs, one-time USD licensing.
+            </p>
+          </div>
+        </div>
+
+        <article class="toolkit-card">
+          <div class="toolkit-grid">
+            <div>
+              <div class="toolkit-badge-row">
+                <span class="svc-tag">FLAGSHIP PRODUCT · v1.0</span>
+                <span class="mini-chip">100% Air-Gapped Offline HTML + CLI</span>
+                <span class="mini-chip">Python 3.12 Stdlib Only</span>
+              </div>
+              <h3 style="margin: 0 0 8px; font-size: 1.5rem; letter-spacing: -0.02em;">CellAudit Pro v1.0</h3>
+              <p style="margin: 0 0 12px; color: var(--muted); font-size: 0.94rem;">
+                Offline FANUC robot backup + Rockwell Studio 5000 <code>.L5X</code> cross-reference
+                auditor, TP &amp; Background Logic static linter (<code>CA001</code>–<code>CA008</code>),
+                and FAT/SAT turnover binder generator. Drop a mixed backup folder straight into the
+                single-file HTML app or run the pure-Python CLI in automated QA pipelines.
+              </p>
+
+              <div class="portfolio-meta" style="margin-bottom: 10px;">
+                <span class="mini-chip">*.LS</span>
+                <span class="mini-chip">*.KL</span>
+                <span class="mini-chip">*.VA</span>
+                <span class="mini-chip">ERRALL.LS</span>
+                <span class="mini-chip">SUMMARY.DG</span>
+                <span class="mini-chip">Studio 5000 *.L5X</span>
+                <span class="mini-chip">Binary *.TP auto-skipped</span>
+              </div>
+
+              <ul class="toolkit-checklist">
+                <li>100% offline <code>cellaudit_pro.html</code> (no cloud, no CDN, FileReader API)</li>
+                <li>Global R/PR/SR/F/UI/UO/DI/DO/GI/GO/RI/RO/CALL cross-reference</li>
+                <li>Rack 89 PLC <code>.L5X</code> ↔ robot bit matrix &amp; handshake checks</li>
+                <li>8 deterministic TP &amp; BGL lint rules (<code>CA001</code>–<code>CA008</code>)</li>
+                <li>Flags <code>WRITE_ONLY</code>, <code>READ_UNINITIALIZED</code>, conflicts &amp; indirect refs</li>
+                <li>Interactive Call Graph SVG &amp; <code>ERRALL.LS</code> Alarm Pareto chart</li>
+                <li>One-click CSV exports &amp; printable FAT/SAT Turnover Binder</li>
+                <li>Built-in synthetic CNC-tending cell demo backup included</li>
+              </ul>
+
+              <div class="portfolio-links" style="padding-top: 2px;">
+                <a class="btn btn-secondary btn-sm" href="https://github.com/SintIntDintLint/fanuc-ls-xref-lite" target="_blank" rel="noopener noreferrer">Try Free Lite CLI on GitHub →</a>
+                <a class="portfolio-sublink" href="https://github.com/SintIntDintLint/fanuc-ls-xref-lite/actions/workflows/ci.yml" target="_blank" rel="noopener noreferrer">MIT Lite CI status</a>
+              </div>
+            </div>
+
+            <aside class="license-panel" aria-label="CellAudit Pro License Options">
+              <div class="standards-title" style="margin-bottom: 4px;">One-Time Commercial License (USD)</div>
+              <div id="toolkit-selected-price" class="est-price" style="font-size: 1.85rem;">$99</div>
+              <div id="toolkit-selected-sub" style="font-size: 0.82rem; color: var(--muted); margin-bottom: 8px;">Solo Engineer License · 1 seat, perpetual offline use</div>
+
+              <div class="license-grid" role="group" aria-label="Select CellAudit Pro license tier">
+                <button type="button" class="license-btn active" data-toolkit-tier="solo">
+                  <div>
+                    <strong>Solo Engineer License</strong>
+                    <span>1 engineer · <code>.html</code> + Python CLI + sample cell</span>
+                  </div>
+                  <span class="license-price">$99</span>
+                </button>
+                <button type="button" class="license-btn" data-toolkit-tier="team">
+                  <div>
+                    <strong>Integrator Team License</strong>
+                    <span>Up to 10 engineers · plant/site deployments</span>
+                  </div>
+                  <span class="license-price">$249</span>
+                </button>
+              </div>
+
+              <button type="button" id="request-toolkit-btn" class="btn btn-primary" style="width: 100%; margin-bottom: 10px;">
+                Request Instant License / Stripe Checkout
+              </button>
+              <p style="margin: 0; font-size: 0.77rem; color: var(--muted);">
+                Digital <code>.zip</code> delivery with SHA-256 manifest via Stripe Payment Link or
+                USD invoice. No recurring subscription. Covered by our 5-business-day review policy.
+              </p>
+            </aside>
+          </div>
+        </article>
+
+        <div class="custom-callout">
+          <p>
+            <strong>Custom Integrator &amp; Plant Standards:</strong> Need custom plant register
+            standards (GM/Ford/tier-1 maps) or automated CI hooks built into CellAudit Pro? Scope a
+            custom engagement (<strong>$450–$1,800</strong>).
+          </p>
+          <button type="button" id="scope-custom-cellaudit-btn" class="btn btn-ghost btn-sm">
+            Scope Custom Integration →
+          </button>
         </div>
       </div>
     </section>
@@ -2633,6 +2850,56 @@
         briefGoal.value = '';
         syncBriefPreview();
         showToast('Project brief cleared.');
+      });
+
+      /* CellAudit Pro Toolkit License Selector */
+      var TOOLKIT_TIERS = {
+        solo: {
+          label: 'CellAudit Pro v1.0 — Solo Engineer License ($99 USD)',
+          price: '$99',
+          sub: 'Solo Engineer License · 1 seat, perpetual offline use',
+          goal: 'Requesting instant digital license / Stripe Checkout link for CellAudit Pro v1.0 (Solo Engineer License, $99 USD, one-time).\nIncluded: offline cellaudit_pro.html, pure-Python CLI, sample CNC cell backup, README, commercial license, and SHA-256 manifest.'
+        },
+        team: {
+          label: 'CellAudit Pro v1.0 — Integrator Team License ($249 USD)',
+          price: '$249',
+          sub: 'Integrator Team License · up to 10 engineers, perpetual offline use',
+          goal: 'Requesting instant digital license / Stripe Checkout link for CellAudit Pro v1.0 (Integrator Team License, $249 USD, one-time).\nIncluded: offline cellaudit_pro.html, pure-Python CLI, sample CNC cell backup, README, team commercial license (up to 10 engineers), and SHA-256 manifest.'
+        }
+      };
+      var selectedToolkitTier = 'solo';
+
+      document.querySelectorAll('[data-toolkit-tier]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          selectedToolkitTier = btn.getAttribute('data-toolkit-tier');
+          var t = TOOLKIT_TIERS[selectedToolkitTier];
+          document.querySelectorAll('[data-toolkit-tier]').forEach(function (b) {
+            b.classList.toggle('active', b === btn);
+          });
+          document.getElementById('toolkit-selected-price').textContent = t.price;
+          document.getElementById('toolkit-selected-sub').textContent = t.sub;
+        });
+      });
+
+      document.getElementById('request-toolkit-btn').addEventListener('click', function () {
+        var t = TOOLKIT_TIERS[selectedToolkitTier];
+        briefSvcBudget.value = t.label;
+        briefTimeline.value = 'Priority (2–3 business days)';
+        briefInputs.value = 'Digital .zip delivery (cellaudit_pro_v1.zip) — FANUC *.LS/*.KL/*.VA/ERRALL.LS/SUMMARY.DG + Studio 5000 *.L5X';
+        briefGoal.value = t.goal;
+        syncBriefPreview();
+        document.getElementById('contact').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        showToast('Pre-filled ' + t.label + ' in brief — send email for checkout link.');
+      });
+
+      document.getElementById('scope-custom-cellaudit-btn').addEventListener('click', function () {
+        briefSvcBudget.value = 'Custom CellAudit Pro Integration / Plant Standards · $450 – $1,800';
+        briefTimeline.value = 'Standard (3–5 business days)';
+        briefInputs.value = 'CellAudit Pro v1.0, custom FANUC register maps (GM/Ford/tier-1), Studio 5000 .L5X, CI hooks';
+        briefGoal.value = 'Looking to extend CellAudit Pro with custom plant register/comment standards, Rack 89 mapping rules, or automated CI lint checks. Please confirm written scope and fixed USD quote.';
+        syncBriefPreview();
+        document.getElementById('contact').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        showToast('Loaded custom CellAudit Pro engagement into brief.');
       });
 
       /* Initial render */
